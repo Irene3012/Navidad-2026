@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Búsqueda del Tesoro Navideña · Supabase Realtime</title>
+  <title>Búsqueda del Tesoro Navideña · Boadilla del Monte</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -81,4 +81,1484 @@
     .hero-card {
       background: linear-gradient(145deg, #172e27, #101f1b);
       border: 1px solid rgba(245, 196, 81, 0.3);
-      border
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 { font-size: 1.35rem; margin-bottom: 8px; color: #fff; }
+    .hero-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-card h3 {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .input-group { margin-bottom: 12px; }
+    .input-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1916;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .input-group input:focus { outline: none; border-color: var(--gold); }
+
+    .mode-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .mode-btn {
+      background: #0d1916;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mode-btn.active { border-color: var(--gold); background: var(--gold-soft); }
+    .mode-btn strong { display: block; font-size: 0.95rem; color: var(--gold); }
+    .mode-btn span { font-size: 0.76rem; color: var(--text-muted); }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #f5c451, #e09f24);
+      color: #141c19;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 196, 81, 0.3);
+    }
+
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: #0c1714;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active-red { background: var(--red); color: #fff; }
+    .tab-btn.active-green { background: #1d9a8e; color: #fff; }
+    .tab-btn.active-gold { background: var(--gold); color: #111; }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .timer-box { font-variant-numeric: tabular-nums; font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+    .timer-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #0b1411;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #ff8c42);
+      transition: width 0.35s ease;
+    }
+
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .stage-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .stage-num { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); }
+    .type-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .type-photo { background: rgba(230, 57, 70, 0.2); color: #ff8fa3; border: 1px solid rgba(230, 57, 70, 0.35); }
+    .type-quiz { background: rgba(46, 196, 182, 0.2); color: #80ffdb; border: 1px solid rgba(46, 196, 182, 0.35); }
+
+    .stage-title { font-size: 1.22rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d1916;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #d8e6e1;
+      margin-bottom: 12px;
+    }
+
+    .clue-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--gold);
+      padding: 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      color: #eef5f2;
+    }
+
+    .quiz-question { font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; color: var(--gold); }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+    .quiz-opt {
+      background: #0e1c18;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #ffb3ba; }
+    .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: #a8ffef; font-weight: 700; }
+
+    .camera-box {
+      border: 2px dashed rgba(245, 196, 81, 0.45);
+      background: rgba(245, 196, 81, 0.05);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .camera-box input { display: none; }
+
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .note-input {
+      width: 100%;
+      background: #0d1916;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .secondary-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    .btn-ghost {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hint-alert {
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      color: #ffe8a3;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-top: 10px;
+    }
+
+    .timeline-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 18px 0 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .step-row.locked { opacity: 0.55; }
+    .step-row.done { border-color: rgba(46, 196, 182, 0.4); background: rgba(46, 196, 182, 0.08); }
+
+    .finale-banner {
+      background: linear-gradient(135deg, #8b1e24, #1b4332);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .finale-banner h2 { color: var(--gold); font-size: 1.4rem; margin-bottom: 6px; }
+
+    .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .gallery-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .gallery-card img { width: 100%; max-height: 240px; object-fit: cover; display: block; }
+    .gallery-body { padding: 12px; }
+
+    .vote-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .vote-chip {
+      background: #0d1916;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .vote-chip.voted { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .hidden { display: none !important; }
+    .reset-zone { margin-top: 28px; text-align: center; }
+
+    .btn-danger-outline {
+      background: transparent;
+      border: 1px solid rgba(230, 57, 70, 0.45);
+      color: #ff8fa3;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-bar">🎄 CALENDARIO DE ADVIENTO FAMILIAR · BOADILLA DEL MONTE 🎄</div>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span style="font-size:1.5rem;">🧭</span>
+        <div>
+          <h1>Búsqueda del Tesoro</h1>
+          <span id="headerRoomCode">Salida: Hernán Cortés, 11</span>
+        </div>
+      </div>
+      <div class="sync-pill" id="syncStatus">⚡ Conectando...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="setupScreen">
+      <div class="hero-card">
+        <span class="hero-badge">⚡ Salida en Valenoso · Meta Secreta</span>
+        <h2>Dos móviles, dos rutas y un mismo marcador</h2>
+        <p>Ambos equipos salen desde <strong>Calle Hernán Cortés, 11 (Valenoso)</strong>: uno por la zona residencial y el entorno del IES Isabel la Católica, y otro por el parque y zonas verdes. El destino final es secreto hasta la última pista.</p>
+      </div>
+
+      <div class="form-card">
+        <h3>1. Código de Partida Compartido</h3>
+        <div class="input-group">
+          <label>Usad el mismo código en ambos móviles</label>
+          <input type="text" id="roomCodeInput" value="BOADILLA-2026" maxlength="32" />
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>2. Nombres de los Equipos</h3>
+        <div class="input-group">
+          <label>🔴 Equipo 1 (Ruta Residencial, IES Isabel la Católica y Siglo XXI)</label>
+          <input type="text" id="teamRedName" value="Equipo Rojo · Renos" maxlength="28" />
+        </div>
+        <div class="input-group">
+          <label>🟢 Equipo 2 (Ruta Parque, Zonas Verdes y Siglo XXI)</label>
+          <input type="text" id="teamGreenName" value="Equipo Verde · Elfos" maxlength="28" />
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>3. Duración de la Gincana</h3>
+        <div class="mode-selector">
+          <button type="button" class="mode-btn active" data-length="5" onclick="selectLength(5)">
+            <strong>⚡ Exprés (7 etapas)</strong>
+            <span>~35-45 min</span>
+          </button>
+          <button type="button" class="mode-btn" data-length="7" onclick="selectLength(7)">
+            <strong>🌟 Completa (15 etapas)</strong>
+            <span>~60-75 min</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="startBtn" onclick="startOrJoinGame()">🚀 Iniciar / Unirse en Tiempo Real</button>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="tabs">
+        <button type="button" class="tab-btn active-red" id="tabRed" onclick="switchTab('red')">🔴 Rojo</button>
+        <button type="button" class="tab-btn" id="tabGreen" onclick="switchTab('green')">🟢 Verde</button>
+        <button type="button" class="tab-btn" id="tabMeta" onclick="switchTab('meta')">🏆 Meta</button>
+      </div>
+
+      <div id="teamView">
+        <div class="status-strip">
+          <div>
+            <div style="font-weight:800; font-size:0.95rem;" id="activeTeamTitle">Equipo Rojo</div>
+            <div class="timer-sub" id="stageCounterText">Etapa 1 de 7</div>
+            <div class="progress-bar-wrap" style="width:150px;">
+              <div class="progress-bar-fill" id="teamProgressBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="timer-box" id="teamTimer">00:00</div>
+            <div class="timer-sub" id="penaltyText">Sin penalización</div>
+          </div>
+        </div>
+
+        <div id="activeStageContainer"></div>
+
+        <div class="timeline-title">Hoja de Ruta del Equipo</div>
+        <div id="teamTimeline"></div>
+      </div>
+
+      <div id="metaView" class="hidden">
+        <div class="hero-card" style="text-align:center;">
+          <span class="hero-badge">🎁 Clasificación y Recuerdos</span>
+          <h2 id="metaHeaderTitle">Punto Secreto de Encuentro ✨</h2>
+          <p id="metaHeaderDesc">Completa todas las etapas de tu equipo para descubrir dónde os espera la recompensa final.</p>
+        </div>
+
+        <div class="form-card">
+          <h3>⏱️ Marcador en Vivo</h3>
+          <div id="scoreboardContainer"></div>
+        </div>
+
+        <div class="form-card">
+          <h3>📸 Galería Navideña del Paseo</h3>
+          <div id="galleryContainer" class="gallery-grid"></div>
+        </div>
+
+        <div class="reset-zone">
+          <button type="button" class="btn-danger-outline" onclick="confirmReset()">🗑️ Reiniciar partida en la nube</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://qwoiqkgljmrothdeuhqx.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3b2lxa2dsam1yb3RoZGV1aHF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzQ3NjMsImV4cCI6MjExMTk1MDc2M30.P2kXRJcZdMDmaAO_jpWJlasnzN1G46SImDoQ3XoYSi4";
+    const STORAGE_BUCKET = "adviento-fotos";
+
+    const sbClient = window.supabase && window.supabase.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const ROUTES_DATA = {
+      red: {
+        5: [
+          {
+            id: "r1", type: "photo", title: "Salida desde Valenoso",
+            location: "Calle Hernán Cortés, 11 (Valenoso)",
+            clue: "¡Arranca la gincana! Vuestro equipo toma la ruta urbana hacia la zona residencial y el IES Isabel la Católica.",
+            task: "📸 Foto de equipo en Calle Hernán Cortés, 11 señalando en dirección al instituto.",
+            hint: "En el portal o acera de Calle Hernán Cortés, 11.",
+            needsPhoto: true
+          },
+          {
+            id: "r2", type: "photo", title: "Vía Residencial y el Instituto",
+            location: "Entorno del IES Isabel la Católica / Calles residenciales cercanas",
+            clue: "Caminad por el tramo residencial hasta las inmediaciones del IES Isabel la Católica.",
+            task: "📸 Foto de equipo simulando que llegáis tarde a clase con cara de urgencia navideña.",
+            hint: "En las aceras o inmediaciones del IES Isabel la Católica.",
+            needsPhoto: true
+          },
+          {
+            id: "r3_music", type: "quiz", title: "🎵 Villancico Misterioso en el Barrio",
+            location: "Calles residenciales entre el instituto y Av. Infante Don Luis",
+            clue: "Subid el volumen del móvil, escuchad esta melodía navideña y adivinad qué villancico es.",
+            melody: "campanaSobreCampana",
+            question: "🎶 Pista Musical: ¿Cómo se titula este villancico tradicional?",
+            options: ["Campana sobre campana", "Los peces en el río", "Arre borriquito"],
+            correctIndex: 0,
+            hint: "Habla de las campanadas de Belén.",
+            needsPhoto: false
+          },
+          {
+            id: "r4", type: "photo", title: "El Escaparate más Dulce",
+            location: "Pastelería Manacor (Av. Infante Don Luis, 7)",
+            clue: "Ya en la Avenida Infante Don Luis, buscad los dulces navideños del número 7.",
+            task: "📸 Foto frente a Pastelería Manacor con algún adorno o dulce festivo visible.",
+            hint: "Av. Infante Don Luis, número 7.",
+            needsPhoto: true
+          },
+          {
+            id: "r5", type: "quiz", title: "Cruce de Avenidas",
+            location: "Glorieta Av. Infante Don Luis con Av. Siglo XXI",
+            clue: "Bajad hasta la glorieta iluminada donde se unen las dos avenidas.",
+            question: "❄️ Mini-Quiz de Invierno: ¿Cuántos renos tiran tradicionalmente del trineo de Papá Noel (contando a Rudolph)?",
+            options: ["9 renos", "6 renos", "12 renos"],
+            correctIndex: 0,
+            hint: "Son ocho clásicos más el de la nariz roja.",
+            needsPhoto: false
+          },
+          {
+            id: "r6", type: "photo", title: "Dulce Tradición de Adviento",
+            location: "Pastelería Alveran (Av. Siglo XXI, 8)",
+            clue: "Entrad en el tramo comercial de Avenida Siglo XXI hasta el número 8.",
+            task: "📸 Foto frente al escaparate navideño de Pastelería Alveran señalando vuestro dulce favorito.",
+            hint: "Av. Siglo XXI, número 8.",
+            needsPhoto: true
+          },
+          {
+            id: "r7_final", isFinal: true, type: "photo", title: "🎉 ¡DESTINO SECRETO REVELADO!",
+            location: "Churrería Cibeles (Av. Siglo XXI, 13)",
+            clue: "¡Última pista! Os espera chocolate con churros en el número 13 de la avenida.",
+            task: "🍫 Reuníos en Churrería Cibeles (Av. Siglo XXI, 13) y haceos la foto final.",
+            hint: "Av. Siglo XXI, 13.",
+            needsPhoto: true
+          }
+        ],
+        7: [
+          {
+            id: "r15_1", type: "photo", title: "1. Salida Oficial en Valenoso",
+            location: "Calle Hernán Cortés, 11 (Valenoso)",
+            clue: "¡Empieza la ruta larga del Equipo Rojo! Primera foto antes de dejar Hernán Cortés, 11.",
+            task: "📸 Foto de equipo en Calle Hernán Cortés, 11 haciendo forma de estrella navideña.",
+            hint: "En la acera o portal de Calle Hernán Cortés, 11.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_2", type: "quiz", title: "2. Brújula Urbana",
+            location: "Salida de Calle Hernán Cortés hacia la zona del instituto",
+            clue: "Poned rumbo hacia el entorno del IES Isabel la Católica y responded a la primera pregunta.",
+            question: "🎄 Mini-Quiz Navideño: ¿Con qué otro nombre se conoce tradicionalmente en España la noche del 24 de diciembre?",
+            options: ["Nochebuena", "Nochevieja", "Víspera de Reyes"],
+            correctIndex: 0,
+            hint: "Es la víspera del día de Navidad.",
+            needsPhoto: false
+          },
+          {
+            id: "r15_3", type: "photo", title: "3. Acercándose al Instituto",
+            location: "Calles del entorno del IES Isabel la Católica",
+            clue: "Avanzad por las calles del barrio hasta divisar las inmediaciones del IES Isabel la Católica.",
+            task: "📸 Foto de equipo señalando en dirección al instituto con cara de 'ya llegamos'.",
+            hint: "En las calles próximas al IES Isabel la Católica.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_4", type: "quiz", title: "4. Historia de Isabel la Católica",
+            location: "Inmediaciones del IES Isabel la Católica",
+            clue: "Ya frente al entorno del instituto, poned a prueba vuestra cultura histórica.",
+            question: "👑 Mini-Quiz de Historia: ¿De qué pareja de reyes era hija Isabel I de Castilla ('Isabel la Católica')?",
+            options: ["Juan II de Castilla e Isabel de Portugal", "Carlos I e Isabel de Portugal", "Fernando el Católico y Germana de Foix"],
+            correctIndex: 0,
+            hint: "Fueron sus padres en el siglo XV.",
+            needsPhoto: false
+          },
+          {
+            id: "r15_5", type: "photo", title: "5. Pose de Examen Navideño",
+            location: "Entorno exterior del IES Isabel la Católica",
+            clue: "Haced aquí vuestra foto estrella junto al instituto antes de seguir por las casas.",
+            task: "📸 Foto en fila 'de examen' levantando la mano como si supierais la respuesta del millón.",
+            hint: "En la zona peatonal exterior del IES Isabel la Católica.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_6_music", type: "quiz", title: "6. 🎵 Villancico entre Chalets",
+            location: "Calles residenciales tras dejar atrás el instituto",
+            clue: "Caminad entre las viviendas residenciales, dadle al play y adivinad qué villancico suena.",
+            melody: "campanaSobreCampana",
+            question: "🎶 Pista Musical: ¿Cómo se titula esta melodía navideña?",
+            options: ["Campana sobre campana", "Los peces en el río", "Arre borriquito"],
+            correctIndex: 0,
+            hint: "Su estribillo habla de campanas y de Belén.",
+            needsPhoto: false
+          },
+          {
+            id: "r15_7", type: "photo", title: "7. Desfile por la Zona Residencial",
+            location: "Tramo residencial entre el instituto y Av. Infante Don Luis",
+            clue: "Seguid avanzando por la zona residencial observando las luces y portales.",
+            task: "📸 Foto de equipo andando en fila como los Reyes Magos entre las viviendas.",
+            hint: "En el tramo residencial rumbo a Av. Infante Don Luis.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_8", type: "quiz", title: "8. Reto de Observación Residencial",
+            location: "Calle de enlace hacia Avenida Infante Don Luis",
+            clue: "Casi salís de la zona residencial hacia la avenida.",
+            question: "❄️ Mini-Quiz de Invierno: ¿Cuántos renos tiran tradicionalmente del trineo de Papá Noel (contando a Rudolph)?",
+            options: ["9 renos", "6 renos", "12 renos"],
+            correctIndex: 0,
+            hint: "Son ocho clásicos más el de la nariz roja.",
+            needsPhoto: false
+          },
+          {
+            id: "r15_9", type: "photo", title: "9. Llegada a Infante Don Luis",
+            location: "Entrada a Avenida Infante Don Luis (altura número 7)",
+            clue: "Ya estáis en Avenida Infante Don Luis; localizad el escaparate del número 7.",
+            task: "📸 Foto navideña frente a Pastelería Manacor señalando algún dulce festivo.",
+            hint: "Av. Infante Don Luis, número 7.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_10", type: "photo", title: "10. Pausa Caliente de Invierno",
+            location: "Kosh Café / Zona Av. Infante Don Luis, 9",
+            clue: "A un paso por la misma acera tenéis la siguiente parada.",
+            task: "📸 Foto de equipo fingiendo tener frío o brindando con tazas imaginarias.",
+            hint: "Av. Infante Don Luis, 9.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_11", type: "quiz", title: "11. El Aroma del Roscón",
+            location: "Paseo de Av. Infante Don Luis hacia la glorieta",
+            clue: "Bajad por la avenida hacia la glorieta respondiendo a este clásico navideño.",
+            question: "🎄 Mini-Quiz Navideño: ¿Qué ingrediente aromático lleva el Roscón de Reyes tradicional?",
+            options: ["Agua de azahar", "Esencia de menta", "Jengibre picante"],
+            correctIndex: 0,
+            hint: "Procede de la flor del naranjo.",
+            needsPhoto: false
+          },
+          {
+            id: "r15_12", type: "photo", title: "12. Estrellas de la Glorieta",
+            location: "Glorieta Av. Infante Don Luis con Av. Siglo XXI",
+            clue: "Llegad a la gran glorieta iluminada donde confluyen ambas avenidas.",
+            task: "📸 Foto de equipo bajo las luces navideñas de la glorieta.",
+            hint: "Cruce de Av. Infante Don Luis con Av. Siglo XXI.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_13", type: "photo", title: "13. Un Cuento de Navidad",
+            location: "Librería Bimpi (Av. Siglo XXI, 10)",
+            clue: "Entrad en Avenida Siglo XXI y buscad el escaparate del número 10.",
+            task: "📸 Foto frente a Librería Bimpi señalando un libro como regalo navideño.",
+            hint: "Av. Siglo XXI, número 10.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_14", type: "photo", title: "14. Última Parada Dulce",
+            location: "Pastelería Alveran (Av. Siglo XXI, 8)",
+            clue: "Penúltima estación antes de descubrir el destino secreto.",
+            task: "📸 Foto navideña frente a Pastelería Alveran celebrando que queda nada.",
+            hint: "Av. Siglo XXI, 8.",
+            needsPhoto: true
+          },
+          {
+            id: "r15_15_final", isFinal: true, type: "photo", title: "15. 🎉 ¡DESTINO SECRETO REVELADO!",
+            location: "Churrería Cibeles (Av. Siglo XXI, 13)",
+            clue: "¡Enhorabuena! Habéis completado las 15 etapas. Os espera chocolate con churros en el número 13.",
+            task: "🍫 Entrad en Churrería Cibeles (Av. Siglo XXI, 13) y haceos la foto final.",
+            hint: "Av. Siglo XXI, 13.",
+            needsPhoto: true
+          }
+        ]
+      },
+      green: {
+        5: [
+          {
+            id: "g1", type: "photo", title: "Salida desde Valenoso",
+            location: "Calle Hernán Cortés, 11 (Valenoso)",
+            clue: "¡Empieza la carrera! Vuestro equipo toma la ruta verde hacia el parque y las zonas ajardinadas.",
+            task: "📸 Foto de equipo en Calle Hernán Cortés, 11 antes de salir hacia el parque.",
+            hint: "En Calle Hernán Cortés, 11.",
+            needsPhoto: true
+          },
+          {
+            id: "g2", type: "photo", title: "Reto en el Parque",
+            location: "Parque / Zona ajardinada del recorrido",
+            clue: "Adentraos en el parque para completar una prueba al aire libre rodeados de árboles.",
+            task: "📸 Foto de equipo formando un árbol de Navidad humano en el parque.",
+            hint: "En la zona verde o parque del trayecto hacia Av. Siglo XXI.",
+            needsPhoto: true
+          },
+          {
+            id: "g3_music", type: "quiz", title: "🎵 Melodía entre los Árboles",
+            location: "Sendero del parque / Entrada a Av. Siglo XXI",
+            clue: "Haced una pausa en el parque, dadle al play y reconoced este clásico navideño.",
+            melody: "pecesEnElRio",
+            question: "🎶 Pista Musical: ¿Qué villancico está sonando?",
+            options: ["Los peces en el río", "Noche de paz", "Mi burrito sabanero"],
+            correctIndex: 0,
+            hint: "Empieza con 'Pero mira cómo beben...'.",
+            needsPhoto: false
+          },
+          {
+            id: "g4", type: "photo", title: "Un Capricho Bajo Cero",
+            location: "Ricolatto (Av. Siglo XXI, 15)",
+            clue: "Al salir hacia Avenida Siglo XXI, buscad el número 15.",
+            task: "📸 Foto navideña tiritando de frío frente a Ricolatto.",
+            hint: "Av. Siglo XXI, 15.",
+            needsPhoto: true
+          },
+          {
+            id: "g5", type: "photo", title: "Estrellas de la Avenida",
+            location: "Glorieta Av. Siglo XXI con Av. Infante Don Luis",
+            clue: "Seguid hasta la glorieta iluminada entre las dos avenidas.",
+            task: "📸 Foto de equipo junto a las luces navideñas de la glorieta.",
+            hint: "Cruce de Av. Siglo XXI con Av. Infante Don Luis.",
+            needsPhoto: true
+          },
+          {
+            id: "g6", type: "quiz", title: "Tradición de Nochevieja",
+            location: "Tramo inicial Av. Infante Don Luis (junto a la glorieta)",
+            clue: "Asomaos al inicio de Av. Infante Don Luis antes de la recta final.",
+            question: "🍇 Mini-Quiz Navideño: ¿De qué provincia española provienen tradicionalmente las uvas embolsadas más famosas de Nochevieja?",
+            options: ["Alicante (Vinalopó)", "La Rioja", "Huelva"],
+            correctIndex: 0,
+            hint: "Tienen Denominación de Origen en la Comunidad Valenciana.",
+            needsPhoto: false
+          },
+          {
+            id: "g7_final", isFinal: true, type: "photo", title: "🎉 ¡DESTINO SECRETO REVELADO!",
+            location: "Churrería Cibeles (Av. Siglo XXI, 13)",
+            clue: "¡Gran final! Volved a la Avenida Siglo XXI para el chocolate con churros.",
+            task: "🍫 Llegad a Churrería Cibeles (Av. Siglo XXI, 13) y haceos la foto final.",
+            hint: "Av. Siglo XXI, 13.",
+            needsPhoto: true
+          }
+        ],
+        7: [
+          {
+            id: "g15_1", type: "photo", title: "1. Salida Oficial en Valenoso",
+            location: "Calle Hernán Cortés, 11 (Valenoso)",
+            clue: "¡Arranca la ruta larga del Equipo Verde! Primera foto antes de poner rumbo al parque.",
+            task: "📸 Foto de equipo en Calle Hernán Cortés, 11 celebrando la salida.",
+            hint: "En Calle Hernán Cortés, 11.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_2", type: "quiz", title: "2. Brújula hacia el Parque",
+            location: "Calles de Valenoso rumbo al parque y zonas verdes",
+            clue: "Caminad desde Hernán Cortés, 11 hacia el parque respondiendo a esta pregunta.",
+            question: "❄️ Mini-Quiz de Invierno: ¿Cuántos renos tiran tradicionalmente del trineo de Papá Noel (contando a Rudolph)?",
+            options: ["9 renos", "6 renos", "12 renos"],
+            correctIndex: 0,
+            hint: "Son ocho clásicos más el de la nariz roja.",
+            needsPhoto: false
+          },
+          {
+            id: "g15_3", type: "photo", title: "3. Entrando en la Zona Verde",
+            location: "Acceso al parque / Zonas ajardinadas",
+            clue: "Cruzad al parque y haced la foto de bienvenida a la naturaleza invernal.",
+            task: "📸 Foto de equipo señalando los árboles o caminos del parque.",
+            hint: "En la entrada del parque o zona verde.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_4", type: "photo", title: "4. Árbol de Navidad en el Parque",
+            location: "Interior del parque / Zona ajardinada",
+            clue: "Buscad un espacio abierto dentro del parque para un reto creativo de grupo.",
+            task: "📸 Foto formando un árbol de Navidad humano en el parque.",
+            hint: "En el interior del parque.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_5_music", type: "quiz", title: "5. 🎵 Villancico entre los Árboles",
+            location: "Sendero arbolado del parque",
+            clue: "Parad un momento en el parque, escuchad la pista musical y elegid el título correcto.",
+            melody: "pecesEnElRio",
+            question: "🎶 Pista Musical: ¿Qué villancico está sonando?",
+            options: ["Los peces en el río", "Noche de paz", "Mi burrito sabanero"],
+            correctIndex: 0,
+            hint: "Empieza con 'Pero mira cómo beben...'.",
+            needsPhoto: false
+          },
+          {
+            id: "g15_6", type: "photo", title: "6. Batalla de Bolas Imaginaria",
+            location: "Paseo del parque hacia el Sector B",
+            clue: "Seguid avanzando por el parque antes de salir hacia las calles principales.",
+            task: "📸 Foto de equipo fingiendo esquivar o lanzar bolas de nieve.",
+            hint: "En el paseo del parque.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_7", type: "quiz", title: "7. Lotería de Navidad",
+            location: "Salida del parque hacia Avenida Siglo XXI",
+            clue: "Justo al dejar atrás el parque y encarar la avenida, poned a prueba vuestra suerte.",
+            question: "✨ Mini-Quiz Navideño: ¿Qué día se celebra tradicionalmente el sorteo de la Lotería de Navidad?",
+            options: ["22 de diciembre", "24 de diciembre", "18 de diciembre"],
+            correctIndex: 0,
+            hint: "Dos días antes de Nochebuena.",
+            needsPhoto: false
+          },
+          {
+            id: "g15_8", type: "photo", title: "8. Un Capricho Bajo Cero",
+            location: "Ricolatto (Av. Siglo XXI, 15)",
+            clue: "Ya en la Avenida Siglo XXI, buscad el número 15.",
+            task: "📸 Foto navideña tiritando de frío frente a Ricolatto.",
+            hint: "Av. Siglo XXI, 15.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_9", type: "photo", title: "9. Estrellas de la Glorieta",
+            location: "Glorieta Av. Siglo XXI con Av. Infante Don Luis",
+            clue: "Bajad hasta la glorieta iluminada entre las dos avenidas.",
+            task: "📸 Foto de equipo bajo las luces de Navidad de la glorieta.",
+            hint: "Cruce de Av. Siglo XXI con Av. Infante Don Luis.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_10", type: "photo", title: "10. El Escaparate más Dulce",
+            location: "Pastelería Manacor (Av. Infante Don Luis, 7)",
+            clue: "Asomaos por Av. Infante Don Luis hasta el número 7.",
+            task: "📸 Foto navideña frente al escaparate de Pastelería Manacor.",
+            hint: "Av. Infante Don Luis, 7.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_11", type: "quiz", title: "11. El Secreto del Roscón",
+            location: "Zona comercial Av. Infante Don Luis",
+            clue: "Antes de volver hacia Siglo XXI, resolved este clásico del Roscón.",
+            question: "🎄 Mini-Quiz Navideño: ¿Qué dos sorpresas esconde un Roscón de Reyes clásico?",
+            options: [
+              "Un haba (quien la encuentra paga) y una figurita (quien la encuentra es coronado rey)",
+              "Una moneda de chocolate y una estrella de anís",
+              "Una nuez dorada y un cascabel"
+            ],
+            correctIndex: 0,
+            hint: "Una corona rey y la otra toca pagarlo.",
+            needsPhoto: false
+          },
+          {
+            id: "g15_12", type: "quiz", title: "12. Tradición de Nochevieja",
+            location: "Camino de regreso desde Infante Don Luis hacia Siglo XXI",
+            clue: "Regresad hacia la Avenida Siglo XXI respondiendo a esta pregunta.",
+            question: "🍇 Mini-Quiz Navideño: ¿De qué provincia española provienen tradicionalmente las uvas embolsadas más famosas de Nochevieja?",
+            options: ["Alicante (Vinalopó)", "La Rioja", "Huelva"],
+            correctIndex: 0,
+            hint: "Tienen Denominación de Origen en la Comunidad Valenciana.",
+            needsPhoto: false
+          },
+          {
+            id: "g15_13", type: "photo", title: "13. Pausa Caliente en la Avenida",
+            location: "Kosh Café / Zona Av. Infante Don Luis, 9",
+            clue: "Haced una última parada de pose invernal antes del sprint final.",
+            task: "📸 Foto haciendo un brindis imaginario con tazas calientes.",
+            hint: "Av. Infante Don Luis, 9.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_14", type: "photo", title: "14. Último Sprint Festivo",
+            location: "Paseo comercial Av. Siglo XXI (cerca del cruce)",
+            clue: "¡Ya casi estáis! Penúltima prueba antes de revelar el destino.",
+            task: "📸 Selfi de equipo celebrando que ya casi habéis terminado las 15 etapas.",
+            hint: "En la acera comercial de Av. Siglo XXI.",
+            needsPhoto: true
+          },
+          {
+            id: "g15_15_final", isFinal: true, type: "photo", title: "15. 🎉 ¡DESTINO SECRETO REVELADO!",
+            location: "Churrería Cibeles (Av. Siglo XXI, 13)",
+            clue: "¡Enhorabuena! Habéis completado las 15 etapas. Os espera chocolate con churros en el número 13.",
+            task: "🍫 Entrad en Churrería Cibeles (Av. Siglo XXI, 13) y haceos la foto final.",
+            hint: "Av. Siglo XXI, 13.",
+            needsPhoto: true
+          }
+        ]
+      }
+    };
+
+    const CAROL_MELODIES = {
+      jingleBells: [
+        [329.63, 0.22], [329.63, 0.22], [329.63, 0.44],
+        [329.63, 0.22], [329.63, 0.22], [329.63, 0.44],
+        [329.63, 0.22], [392.00, 0.22], [261.63, 0.30], [293.66, 0.16], [329.63, 0.65],
+        [349.23, 0.22], [349.23, 0.22], [349.23, 0.30], [349.23, 0.16],
+        [349.23, 0.22], [329.63, 0.22], [329.63, 0.22], [329.63, 0.22],
+        [329.63, 0.22], [293.66, 0.22], [293.66, 0.22], [329.63, 0.22], [293.66, 0.42], [392.00, 0.45]
+      ],
+      nocheDePaz: [
+        [392.00, 0.45], [440.00, 0.18], [392.00, 0.32], [329.63, 0.70],
+        [392.00, 0.45], [440.00, 0.18], [392.00, 0.32], [329.63, 0.70],
+        [587.33, 0.48], [587.33, 0.24], [493.88, 0.70],
+        [523.25, 0.48], [523.25, 0.24], [392.00, 0.70]
+      ],
+      campanaSobreCampana: [
+        [329.63, 0.25], [329.63, 0.25], [329.63, 0.25], [329.63, 0.25], [293.66, 0.25], [329.63, 0.25], [349.23, 0.50],
+        [293.66, 0.25], [293.66, 0.25], [293.66, 0.25], [293.66, 0.25], [261.63, 0.25], [293.66, 0.25], [329.63, 0.50]
+      ],
+      pecesEnElRio: [
+        [329.63, 0.22], [392.00, 0.22], [392.00, 0.22], [392.00, 0.22], [369.99, 0.22], [392.00, 0.22], [440.00, 0.38], [392.00, 0.38],
+        [329.63, 0.22], [369.99, 0.22], [369.99, 0.22], [369.99, 0.22], [329.63, 0.22], [369.99, 0.22], [392.00, 0.45], [329.63, 0.45]
+      ]
+    };
+
+    let audioCtx = null;
+    let isPlayingCarol = false;
+
+    function playCarolMelody(melodyKey) {
+      const notes = CAROL_MELODIES[melodyKey];
+      if (!notes || isPlayingCarol) return;
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        isPlayingCarol = true;
+        const btn = document.getElementById("playCarolBtn");
+        if (btn) btn.textContent = "🎶 Reproduciendo villancico...";
+
+        let currentTime = audioCtx.currentTime + 0.05;
+        notes.forEach(([freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, currentTime);
+
+          gain.gain.setValueAtTime(0.001, currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.28, currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, currentTime + dur);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(currentTime);
+          osc.stop(currentTime + dur + 0.02);
+
+          currentTime += dur + 0.04;
+        });
+
+        const totalMs = Math.max(500, Math.round((currentTime - audioCtx.currentTime) * 1000));
+        setTimeout(() => {
+          isPlayingCarol = false;
+          const b = document.getElementById("playCarolBtn");
+          if (b) b.textContent = "🔊 Volver a escuchar melodía";
+        }, totalMs);
+      } catch (e) {
+        isPlayingCarol = false;
+        console.error("Audio error:", e);
+      }
+    }
+
+    let roomCode = "BOADILLA-2026";
+    try {
+      roomCode = localStorage.getItem("sb_room_code") || "BOADILLA-2026";
+    } catch (e) {}
+
+    let state = {
+      started: false,
+      length: 5,
+      activeTab: "red",
+      teams: {
+        red: { name: "Equipo Rojo · Renos", startTime: null, finishTime: null, penaltySeconds: 0, currentStep: 0, hintShown: false, completed: [] },
+        green: { name: "Equipo Verde · Elfos", startTime: null, finishTime: null, penaltySeconds: 0, currentStep: 0, hintShown: false, completed: [] }
+      },
+      votes: {}
+    };
+
+    let draftPhotoFile = null;
+    let draftPhotoPreviewUrl = null;
+    let draftQuizCorrect = false;
+    let realtimeChannel = null;
+
+    function setSyncStatus(text, isError = false) {
+      const el = document.getElementById("syncStatus");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? "#ff8fa3" : "#7ee8dd";
+    }
+
+    function selectLength(len) {
+      state.length = len;
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.length) === len);
+      });
+    }
+
+    async function fetchRemoteState(code) {
+      if (!sbClient) {
+        setSyncStatus("⚠️ Modo local", true);
+        return null;
+      }
+      try {
+        const { data, error } = await sbClient
+          .from("treasure_runs")
+          .select("payload")
+          .eq("id", code)
+          .maybeSingle();
+
+        if (error) {
+          setSyncStatus("⚠️ Error sync", true);
+          console.error(error);
+          return null;
+        }
+        setSyncStatus("⚡ En vivo");
+        return data ? data.payload : null;
+      } catch (err) {
+        setSyncStatus("⚠️ Sin conexión", true);
+        console.error(err);
+        return null;
+      }
+    }
+
+    async function pushRemoteState() {
+      const toSave = {
+        started: state.started,
+        length: state.length,
+        teams: state.teams,
+        votes: state.votes
+      };
+      if (!sbClient) {
+        setSyncStatus("⚠️ Modo local", true);
+        return;
+      }
+      try {
+        const { error } = await sbClient
+          .from("treasure_runs")
+          .upsert({ id: roomCode, payload: toSave, updated_at: new Date().toISOString() }, { onConflict: "id" });
+
+        if (error) {
+          setSyncStatus("⚠️ Error guardando", true);
+          console.error(error);
+        } else {
+          setSyncStatus("⚡ Sincronizado");
+        }
+      } catch (err) {
+        setSyncStatus("⚠️ Error guardando", true);
+        console.error(err);
+      }
+    }
+
+    function subscribeToRoom(code) {
+      if (!sbClient) return;
+      try {
+        if (realtimeChannel) {
+          sbClient.removeChannel(realtimeChannel);
+        }
+        realtimeChannel = sbClient
+          .channel("room_" + code)
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "treasure_runs", filter: `id=eq.${code}` },
+            (payload) => {
+              const incoming = payload.new && payload.new.payload;
+              if (incoming) {
+                state = { ...state, ...incoming };
+                renderApp();
+              }
+            }
+          )
+          .subscribe((status) => {
+            if (status === "SUBSCRIBED") {
+              setSyncStatus("⚡ En vivo");
+            }
+          });
+      } catch (err) {
+        console.error("Realtime error:", err);
+      }
+    }
+
+    async function startOrJoinGame() {
+      const codeInput = (document.getElementById("roomCodeInput").value || "BOADILLA-2026").trim().toUpperCase();
+      roomCode = codeInput;
+      try { localStorage.setItem("sb_room_code", roomCode); } catch (e) {}
+      document.getElementById("headerRoomCode").textContent = "Sala: " + roomCode;
+
+      const btn = document.getElementById("startBtn");
+      btn.disabled = true;
+
+      const existing = await fetchRemoteState(roomCode);
+      if (existing && existing.started) {
+        state = { ...state, ...existing, activeTab: "red" };
+      } else {
+        const now = Date.now();
+        state.started = true;
+        state.activeTab = "red";
+        state.teams.red = {
+          name: document.getElementById("teamRedName").value.trim() || "Equipo Rojo · Renos",
+          startTime: now, finishTime: null, penaltySeconds: 0, currentStep: 0, hintShown: false, completed: []
+        };
+        state.teams.green = {
+          name: document.getElementById("teamGreenName").value.trim() || "Equipo Verde · Elfos",
+          startTime: now, finishTime: null, penaltySeconds: 0, currentStep: 0, hintShown: false, completed: []
+        };
+        state.votes = {};
+        await pushRemoteState();
+      }
+
+      subscribeToRoom(roomCode);
+      btn.disabled = false;
+      renderApp();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      draftPhotoFile = null;
+      draftPhotoPreviewUrl = null;
+      draftQuizCorrect = false;
+      renderApp();
+    }
+
+    function compressImageToBlob(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_W = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > MAX_W) {
+              h = Math.round((h * MAX_W) / w);
+              w = MAX_W;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.75);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const blob = await compressImageToBlob(file);
+      draftPhotoFile = blob;
+      draftPhotoPreviewUrl = URL.createObjectURL(blob);
+      const preview = document.getElementById("photoPreview");
+      if (preview) {
+        preview.src = draftPhotoPreviewUrl;
+        preview.classList.remove("hidden");
+      }
+    }
+
+    async function uploadPhotoToStorage(blob, teamKey, stepId) {
+      if (!blob || !sbClient) return null;
+      const filePath = `${roomCode}/${teamKey}/${stepId}_${Date.now()}.jpg`;
+      const { error } = await sbClient.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, blob, { contentType: "image/jpeg", upsert: false });
+
+      if (error) {
+        console.error("Error subiendo foto:", error);
+        throw error;
+      }
+      const { data } = sbClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+      return data.publicUrl;
+    }
+
+    function checkQuizOption(idx, correctIdx) {
+      const buttons = document.querySelectorAll(".quiz-opt");
+      buttons.forEach((b, i) => {
+        b.classList.remove("wrong", "correct");
+        if (i === idx) {
+          if (idx === correctIdx) {
+            b.classList.add("correct");
+            draftQuizCorrect = true;
+          } else {
+            b.classList.add("wrong");
+            draftQuizCorrect = false;
+          }
+        }
+      });
+      const feedback = document.getElementById("quizFeedback");
+      if (feedback) {
+        feedback.textContent = idx === correctIdx
+          ? "✅ ¡Correcto! Ya podéis desbloquear la siguiente pista."
+          : "❌ No es esa opción. Volved a intentarlo.";
+      }
+    }
+
+    async function showHint() {
+      const t = state.teams[state.activeTab];
+      if (!t.hintShown) {
+        t.hintShown = true;
+        t.penaltySeconds += 60;
+        await pushRemoteState();
+        renderApp();
+      }
+    }
+
+    async function skipStage() {
+      const teamKey = state.activeTab;
+      const t = state.teams[teamKey];
+      const steps = ROUTES_DATA[teamKey][state.length];
+      const step = steps[t.currentStep];
+      if (!confirm("¿Saltar esta etapa? Se sumarán +3 minutos de penalización.")) return;
+
+      t.penaltySeconds += 180;
+      t.completed.push({
+        stepId: step.id,
+        title: step.title + " (Saltada)",
+        location: step.location,
+        note: "Etapa saltada",
+        photoUrl: null,
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      t.currentStep += 1;
+      t.hintShown = false;
+      if (t.currentStep >= steps.length && !t.finishTime) t.finishTime = Date.now();
+      await pushRemoteState();
+      renderApp();
+    }
+
+    async function completeCurrentStage() {
+      const teamKey = state.activeTab;
+      const t = state.teams[teamKey];
+      const steps = ROUTES_DATA[teamKey][state.length];
+      const step = steps[t.currentStep];
+
+      if (step.type === "quiz" && !draftQuizCorrect) {
+        alert("Primero debéis acertar la pregunta o pista musical.");
+        return;
+      }
+      if (step.needsPhoto && !draftPhotoFile) {
+        alert("Haced primero la foto navideña con la cámara.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitStageBtn");
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        let photoUrl = null;
+        if (draftPhotoFile) {
+          setSyncStatus("⬆️ Subiendo foto...");
+          photoUrl = await uploadPhotoToStorage(draftPhotoFile, teamKey, step.id);
+        }
+
+        const noteVal = (document.getElementById("stageNoteInput")?.value || "").trim();
+        t.completed.push({
+          stepId: step.id,
+          title: step.title,
+          location: step.location,
+          note: noteVal,
+          photoUrl,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+
+        t.currentStep += 1;
+        t.hintShown = false;
+        draftPhotoFile = null;
+        draftPhotoPreviewUrl = null;
+        draftQuizCorrect = false;
+        if (t.currentStep >= steps.length && !t.finishTime) t.finishTime = Date.now();
+
+        await pushRemoteState();
+        renderApp();
+      } catch (err) {
+        alert("No se pudo subir la prueba. Revisa tu conexión o las políticas del bucket en Supabase.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function formatSeconds(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function getTeamElapsedSeconds(teamKey) {
+      const t = state.teams[teamKey];
+      if (!t.startTime) return 0;
+      const end = t.finishTime || Date.now();
+      return Math.floor((end - t.startTime) / 1000) + (t.penaltySeconds || 0);
+    }
+
+    function updateTimers() {
+      if (!state.started) return;
+      if (state.activeTab === "red" || state.activeTab === "green") {
+        const el = document.getElementById("teamTimer");
+        if (el) el.textContent = formatSeconds(getTeamElapsedSeconds(state.activeTab));
+      }
+      if (state.activeTab === "meta") renderScoreboard();
+    }
+
+    function renderTeamView(teamKey) {
+      const t = state.teams[teamKey];
+      const steps = ROUTES_DATA[teamKey][state.length];
+      const total = steps.length;
+      const currentIdx = t.currentStep;
+
+      document.getElementById("activeTeamTitle").textContent = t.name;
+      document.getElementById("teamProgressBar").style.width = Math.min(100, Math.round((currentIdx / total) * 100)) + "%";
+      const penMins = Math.floor((t.penaltySeconds || 0) / 60);
+      document.getElementById("penaltyText").textContent = penMins > 0 ? `+${penMins} min penalización` : "Sin penalización";
+      document.getElementById("teamTimer").textContent = formatSeconds(getTeamElapsedSeconds(teamKey));
+
+      const container = document.getElementById("activeStageContainer");
+      if (currentIdx >= total) {
+        document.getElementById("stageCounterText").textContent = "¡Gincana Completada!";
+        container.innerHTML = `
+          <div class="finale-banner">
+            <div style="font-size:2.2rem;">🏆🍫🎄</div>
+            <h2>¡Enhorabuena, ${escapeHtml(t.name)}!</h2>
+            <p style="font-size:0.9rem;">Tiempo total: <strong>${formatSeconds(getTeamElapsedSeconds(teamKey))}</strong>. Os esperamos en <strong>Churrería Cibeles (Av. Siglo XXI, 13)</strong>.</p>
+          </div>
+        `;
+      } else {
+        const step = steps[currentIdx];
+        document.getElementById("stageCounterText").textContent = `Etapa ${currentIdx + 1} de ${total}`;
+
+        const finaleAlert = step.isFinal
+          ? `<div class="finale-banner" style="padding:14px; margin-bottom:14px;">
+               <strong style="color:var(--gold);">🎁 ¡ÚLTIMA PISTA DESBLOQUEADA!</strong>
+               <div style="font-size:0.82rem;">El destino secreto era Churrería Cibeles</div>
+             </div>`
+          : "";
+
+        const audioButtonHtml = step.melody
+          ? `<button type="button" id="playCarolBtn" class="btn-ghost" style="width:100%; margin-bottom:12px; border-color:var(--gold); color:var(--gold); font-size:0.9rem; padding:12px;" onclick="playCarolMelody('${step.melody}')">
+               🔊 Escuchar pista musical
+             </button>`
+          : "";
+
+        const quizBlock = step.type === "quiz"
+          ? `${audioButtonHtml}
+             <div class="quiz-question">${escapeHtml(step.question)}</div>
+             <div class="quiz-options">
+               ${step.options.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuizOption(${idx}, ${step.correctIndex})">${escapeHtml(opt)}</button>`).join("")}
+             </div>
+             <div id="quizFeedback" style="font-size:0.82rem; margin-bottom:12px;"></div>`
+          : "";
+
+        container.innerHTML = `
+          <div class="stage-card">
+            ${finaleAlert}
+            <div class="stage-meta">
+              <span class="stage-num">${step.isFinal ? "🏁 Gran Final" : `Pista #${currentIdx + 1}`}</span>
+              <span class="type-badge ${step.type === "quiz" ? "type-quiz" : "type-photo"}">${step.melody ? "🎵 Audio" : (step.type === "quiz" ? "🧠 Mini-Quiz" : "📸 Foto")}</span>
+            </div>
+            <h3 class="stage-title">${escapeHtml(step.title)}</h3>
+            <div class="location-pill">📍 ${escapeHtml(step.location)}</div>
+            <div class="clue-box">${escapeHtml(step.clue)}</div>
+            ${step.type === "photo" ? `<p style="font-size:0.92rem; font-weight:600; margin-bottom:12px;">${escapeHtml(step.task)}</p>` : ""}
+            ${quizBlock}
+            <label class="camera-box">
+              <input type="file" accept="image/*" capture="environment" onchange="handlePhotoSelect(event)" />
+              <div style="font-weight:700; color:var(--gold); font-size:0.92rem;">${step.needsPhoto ? "📷 Hacer foto navideña (obligatoria)" : "📷 Añadir foto recuerdo (opcional)"}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Toca para abrir la cámara</div>
+              <img id="photoPreview" class="preview-img ${draftPhotoPreviewUrl ? "" : "hidden"}" src="${draftPhotoPreviewUrl || ""}" alt="Vista previa" />
+            </label>
+            <input type="text" id="stageNoteInput" class="note-input" placeholder="Comentario de la parada (opcional)..." />
+            <button type="button" class="btn-primary" id="submitStageBtn" onclick="completeCurrentStage()">
+              ${step.isFinal ? "🎉 ¡Llegamos a la Meta!" : "🔓 Validar y desbloquear siguiente pista"}
+            </button>
+            <div class="secondary-actions">
+              <button type="button" class="btn-ghost" onclick="showHint()">💡 Pista extra (+1 min)</button>
+              ${!step.isFinal ? `<button type="button" class="btn-ghost" onclick="skipStage()">⏭️ Saltar (+3 min)</button>` : ""}
+            </div>
+            ${t.hintShown ? `<div class="hint-alert">💡 <strong>Pista:</strong> ${escapeHtml(step.hint)}</div>` : ""}
+          </div>
+        `;
+      }
+
+      document.getElementById("teamTimeline").innerHTML = steps.map((st, idx) => {
+        if (idx < currentIdx) return `<div class="step-row done"><span>✅ <strong>${idx + 1}. ${escapeHtml(st.title)}</strong></span><span>Hecha</span></div>`;
+        if (idx === currentIdx) return `<div class="step-row" style="border-color:var(--gold);"><span>🧭 <strong>${idx + 1}. ${escapeHtml(st.title)}</strong></span><span>En curso</span></div>`;
+        return `<div class="step-row locked"><span>${st.isFinal ? `🔒 ${idx + 1}. Punto Secreto de Encuentro ✨` : `🔒 ${idx + 1}. Pista bloqueada`}</span><span>Bloqueada</span></div>`;
+      }).join("");
+    }
+
+    function renderScoreboard() {
+      const sb = document.getElementById("scoreboardContainer");
+      if (!sb) return;
+      const total = ROUTES_DATA.red[state.length].length;
+      sb.innerHTML = ["red", "green"].map(k => {
+        const t = state.teams[k];
+        const done = Math.min(total, t.currentStep);
+        return `
+          <div class="step-row">
+            <div>
+              <strong>${k === "red" ? "🔴" : "🟢"} ${escapeHtml(t.name)}</strong>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${t.finishTime ? `🏁 Meta en ${formatSeconds(getTeamElapsedSeconds(k))}` : `${done}/${total} etapas · ${formatSeconds(getTeamElapsedSeconds(k))}`}</div>
+            </div>
+            <div style="font-weight:800; color:var(--gold);">${done}/${total}</div>
+          </div>
+        `;
+      }).join("");
+
+      const someoneFinished = state.teams.red.currentStep >= total || state.teams.green.currentStep >= total;
+      document.getElementById("metaHeaderTitle").textContent = someoneFinished
+        ? "🍫 Churrería Cibeles (Av. Siglo XXI, 13)"
+        : "Punto Secreto de Encuentro ✨";
+    }
+
+    async function toggleVote(itemKey, category) {
+      if (!state.votes[itemKey]) state.votes[itemKey] = {};
+      state.votes[itemKey][category] = !state.votes[itemKey][category];
+      await pushRemoteState();
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const gal = document.getElementById("galleryContainer");
+      if (!gal) return;
+      const items = [];
+      ["red", "green"].forEach(k => {
+        const t = state.teams[k];
+        t.completed.forEach((c, i) => items.push({ key: `${k}_${i}`, badge: k === "red" ? "🔴" : "🟢", teamName: t.name, ...c }));
+      });
+
+      if (!items.length) {
+        gal.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">Aún no hay pruebas subidas.</p>`;
+        return;
+      }
+
+      gal.innerHTML = items.map(it => {
+        const v = state.votes[it.key] || {};
+        return `
+          <div class="gallery-card">
+            ${it.photoUrl ? `<img src="${escapeHtml(it.photoUrl)}" alt="Prueba" />` : ""}
+            <div class="gallery-body">
+              <div style="font-size:0.75rem; color:var(--gold); font-weight:700;">${it.badge} ${escapeHtml(it.teamName)} · ${escapeHtml(it.timestamp || "")}</div>
+              <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(it.title)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">📍 ${escapeHtml(it.location)}</div>
+              ${it.note ? `<p style="font-size:0.84rem; margin-top:6px;">“${escapeHtml(it.note)}”</p>` : ""}
+              <div class="vote-bar">
+                <button type="button" class="vote-chip ${v.bestPhoto ? "voted" : ""}" onclick="toggleVote('${it.key}', 'bestPhoto')">📸 Mejor foto</button>
+                <button type="button" class="vote-chip ${v.funniest ? "voted" : ""}" onclick="toggleVote('${it.key}', 'funniest')">😂 Más divertida</button>
+                <button type="button" class="vote-chip ${v.mostChristmas ? "voted" : ""}" onclick="toggleVote('${it.key}', 'mostChristmas')">🎄 Más navideña</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function confirmReset() {
+      if (!confirm("¿Reiniciar esta partida en Supabase para todos los móviles?")) return;
+      state.started = false;
+      state.teams.red.completed = [];
+      state.teams.green.completed = [];
+      state.teams.red.currentStep = 0;
+      state.teams.green.currentStep = 0;
+      state.teams.red.finishTime = null;
+      state.teams.green.finishTime = null;
+      state.votes = {};
+      await pushRemoteState();
+      renderApp();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderApp() {
+      document.getElementById("headerRoomCode").textContent = "Sala: " + roomCode;
+      const setup = document.getElementById("setupScreen");
+      const game = document.getElementById("gameScreen");
+
+      if (!state.started) {
+        setup.classList.remove("hidden");
+        game.classList.add("hidden");
+        return;
+      }
+
+      setup.classList.add("hidden");
+      game.classList.remove("hidden");
+
+      const tabRed = document.getElementById("tabRed");
+      const tabGreen = document.getElementById("tabGreen");
+      const tabMeta = document.getElementById("tabMeta");
+
+      tabRed.textContent = "🔴 " + state.teams.red.name.split("·")[0].trim();
+      tabGreen.textContent = "🟢 " + state.teams.green.name.split("·")[0].trim();
+      tabRed.className = "tab-btn" + (state.activeTab === "red" ? " active-red" : "");
+      tabGreen.className = "tab-btn" + (state.activeTab === "green" ? " active-green" : "");
+      tabMeta.className = "tab-btn" + (state.activeTab === "meta" ? " active-gold" : "");
+
+      if (state.activeTab === "meta") {
+        document.getElementById("teamView").classList.add("hidden");
+        document.getElementById("metaView").classList.remove("hidden");
+        renderScoreboard();
+        renderGallery();
+      } else {
+        document.getElementById("metaView").classList.add("hidden");
+        document.getElementById("teamView").classList.remove("hidden");
+        renderTeamView(state.activeTab);
+      }
+    }
+
+    (async function init() {
+      try {
+        document.getElementById("roomCodeInput").value = roomCode;
+        const remote = await fetchRemoteState(roomCode);
+        if (remote && remote.started) {
+          state = { ...state, ...remote, activeTab: "red" };
+          subscribeToRoom(roomCode);
+        } else {
+          setSyncStatus("⚡ Listo");
+        }
+      } catch (err) {
+        console.error("Init error:", err);
+        setSyncStatus("⚠️ Modo local", true);
+      } finally {
+        renderApp();
+        setInterval(updateTimers, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>
